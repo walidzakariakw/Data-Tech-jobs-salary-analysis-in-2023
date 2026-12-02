@@ -17,10 +17,14 @@
 
 - **Data Visualization:** Custom Excel Dashboard And Dynamic Charts 
 
-------------------------------------------------------------------------------  
+------------------------------------------------------------------------------ 
+------------------------------------------------------------------------------ 
 ## Creating Data Tables, Fetching The Data And Setting User Ownership
 
 The code below creates tables with appropriate data types for each column as well as modeling the data by assigning a unique primary key (INT) type to avoid IDs duplicates and appropriate referenceing by linking the foreign key in the [skills_dim.job_id] to the primary key of [job_postings_fact.job_id], This structure ensures data consistency and optimizes query performance.
+<details>
+    <summary><b>Click to view the SQL Code For Creating Data Tables</b></summary>
+
 ```sql
 -- Create skills_dim table with primary key (job_id)
 CREATE TABLE public.job_postings_fact
@@ -49,8 +53,13 @@ CREATE TABLE public.skills_dim
     job_skills TEXT
 );
 ```
+</details>
+
 ------------------------------------------------------------------------------
 This script uses the high-performance COPY command to bulk load the raw CSV files into the PostgreSQL database. It explicitly defines the format, delimiters, and UTF-8 encoding to ensure accurate data parsing and prevent character errors.
+<details>
+    <summary><b>Click to view the SQL Code For Fetching The Data</b></summary>
+
 ```sql
 -- Importing data into tables from CSV files
 -- Note: Update the file path to match your local directory structure
@@ -62,8 +71,13 @@ COPY skills_dim
 FROM 'D:\Developer\SQL VS\Data_job_postings_analysis_project\csv_files\skills_dim.csv' 
 WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
 ```
+</details>
+
 ------------------------------------------------------------------------------
 Verifying data integrity by confirming that all table constraints (Primary and Foreign Keys) were successfully created.
+<details>
+    <summary><b>Click to view the SQL Code For Checking Constraints Creation</b></summary>
+
 ```sql
 -- Checking keys constraints in tables to verify that all constraints are correct
 SELECT conname, contype
@@ -74,21 +88,28 @@ SELECT conname, contype
 FROM pg_constraint
 WHERE conrelid = 'skills_dim'::regclass;
 ```
+</details>
+
 ------------------------------------------------------------------------------
 Assigns administrative ownership of the tables to the postgres user to ensure proper access control and security.
+<details>
+    <summary><b>Click to view the SQL Code For Setting User Ownership</b></summary>
+
 ```sql
 -- Set ownership of the tables to the postgres user
 ALTER TABLE public.skills_dim OWNER to postgres;
 ALTER TABLE public.job_postings_fact OWNER to postgres;
 ```
+</details>
+
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
 ## Data Quires And Insights
 
-### Caculates MAX, MIN, MEDIAN, QUARTILES, JOB_RANK by Job_Title
+### 1- Caculates MAX, MIN, MEDIAN, QUARTILES, JOB_RANK by Job_Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
 <details>
-    <summary><b>Click to view the EXCEL Formula For The Same Query</b></summary>
+    <summary><b>Click to view the SQL Code</b></summary>
 
 ```SQL
 WITH job_aggregation AS(
@@ -125,9 +146,9 @@ ORDER BY job_ranK DESC
 The below is the similar calculation used to create the same result in EXCEL Dashboard,
 i used here FILTER() function along with SEARCH() function to look for the selected job title, country, job type.
 <details>
-    <summary><b>Click to view the EXCEL Formula For The Same Query</b></summary>
+    <summary><b>Click to view the EXCEL Formula</b></summary>
 
-```EX    
+```EXCEL   
  =IFERROR(
   STDEV.S(
      FILTER(
@@ -145,8 +166,11 @@ i used here FILTER() function along with SEARCH() function to look for the selec
 ![EXCEL job title aggergation functions](Assets/EXCEL_job_title_aggergation_function.jpg)
 
 -----------------------------------------------------------------------------
-### Calculates MEDIAN salary by Job_Type measured by Job_Title
+### 2- Calculates MEDIAN salary by Job_Type measured by Job_Title
 Because the job_schedule_type column often contains messy, combined strings (Full-time, Part-time), I used an array (unnest) combined with ILIKE pattern matching to accurately extract specific job types. The query also filters out any records where the salary is listed as 0 to prevent skewing the median. Finally, it uses percentile_cont(0.5) to find the true median salary for each category, ordered from highest to lowest.
+<details>
+    <summary><b>Click to view the SQL Code</b></summary>
+
 ```sql
 -- calculates meidan salary by job type measured by job title
 WITH target_types AS (
@@ -164,9 +188,14 @@ GROUP BY t.job_type
 ORDER BY median_salary DESC
 ;
 ```
+</details>
+
 -----------------------------------------------------------------------------
-### Calculates job postings count by MONTH for all Job_Titles measured by Job_TYPE
+### 3- Calculates job postings count by MONTH for all Job_Titles measured by Job_TYPE
 This query calculates the monthly job posting volume (Jan–Dec) for 'Full-time' roles across all job titles. It uses CTEs and conditional aggregation (FILTER) to pivot the data into distinct month columns
+<details>
+    <summary><b>Click to view the SQL Code</b></summary>
+
 ```SQL
 -- calculates job postings count by month for all job titles measured by job type
 with target_type as(
@@ -196,9 +225,14 @@ WHERE t.job_type = 'Full-time'
 GROUP BY job_title_short, t.job_type
 ;
 ```
+</details>
+
 -----------------------------------------------------------------------------
-### Calculates MEDIAN salary for all countries measured by Job_Type and Job_Title
+### 4- Calculates MEDIAN salary for all countries measured by Job_Type and Job_Title
 This query calculates the median salary for 'Data Analyst' roles by country. It filters exclusively for Full-time positions and returns the top 10 highest-paying countries.
+<details>
+    <summary><b>Click to view the SQL Code</b></summary>
+
 ```sql
 -- calculates median salary for all countries measured by job type and job title
 with target_type as(
@@ -218,9 +252,14 @@ ORDER BY median_salary DESC
 LIMIT 10
 ;
 ```
+</details>
+
 -----------------------------------------------------------------------------
-### Calculates MAX, MEDIAN, MIN salaries for all platforms job postings
+### 5- Calculates MAX, MEDIAN, MIN salaries for all platforms job postings
 This query calculates the minimum, median, and maximum salary ranges for the top 10 job platforms. It focuses exclusively on Full-time roles to compare which platforms offer the best pay.
+<details>
+    <summary><b>Click to view the SQL Code</b></summary>
+
 ```sql
 -- calculates max, median, min salaries for all platforms job postings
 with target_type as(
@@ -241,9 +280,14 @@ ORDER BY median_salary DESC
 LIMIT 10
 ;
 ```
+</details>
+
 -----------------------------------------------------------------------------
-### Calculates difference between job postings count with and without degree requirement
+### 6- Calculates the difference between job postings count with and without degree requirement
 Using conditional aggregation (FILTER), this query calculates the split between degree-required and no-degree-required job postings then order them by highest job count.
+<details>
+    <summary><b>Click to view the SQL Code</b></summary>
+
 ```sql
 -- calculates difference between job postings count with and without degree requirement
 SELECT
@@ -255,4 +299,7 @@ GROUP BY job_title_short
 ORDER BY no_degree_required DESC
 ;
 ```
+</details>
+
+
 -----------------------------------------------------------------------------

@@ -1,11 +1,17 @@
 # Data & Tech Jobs Salary Analysis In 2023
 ## SUMMARY
 
-**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salaries distirbution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically—moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
+**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salary distirbution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
 
 ![EXCEL Dashboard Demo](Assets/Excel_Dashboard_Demo.gif)
 ------------------------------------------------------------------------------
-
+## How to use it?
+1. Clone the repo through the command terminal or download it as zip file.
+2. Use PostgreSQL client or through pg_admin 4 to import CSVs files then run SQL Quires.
+3. Open EXCEL Dashborad and click on edit content. 
+4. Close the EXCEL Dashboard and make it trusted if needed description in [click to see how to make it trusted](https://github.com/walidzakariakw/Data-Tech-jobs-salary-analysis-in-2023/tree/main/Data%20%26%20Tech%20Jobs%20Analysis%20Excel%20Dashboard/How%20to%20make%20the%20file%20trusted).
+5. Now you are ready to use it. 
+------------------------------------------------------------------------------
 ## Tech Stack & Skills Demonstrated
 - **Database & Querying:** PostgreSQL (Advanced SQL)
 
@@ -16,7 +22,22 @@
 - **Frontend / UI:** Advanced Excel VBA (Macros, Dynamic Search Engine)
 
 - **Data Visualization:** Custom Excel Dashboard And Dynamic Charts 
+------------------------------------------------------------------------------
+## Key Business Insights
+1. The "Contractor Premium" in Tech
+Contrary to the traditional belief that full-time roles are the most lucrative, the data reveals that **Contractors command the highest median salary ($96,720)**, significantly outpacing Full-time employees ($79,200). This suggests that specialized tech talent can earn a premium by taking on short-term, high-impact contract roles rather than traditional employment.
 
+2. The High Cost of Seniority
+The salary gap between entry/mid-level roles and senior roles is massive. While Data Analysts average around $80,850, **Senior Data Scientists see a median salary jump to $152,000**. This steep ceiling (nearly double) highlights the high market demand for advanced machine learning and data engineering skills.
+
+3. The "Degree Not Required" Trend
+Using conditional aggregation to analyze the job_no_degree_mention field, the data shows a surprising volume of high-paying tech roles that do not explicitly require a formal degree. This indicates that the tech industry continues to shift toward skills-based hiring (portfolios, certifications, and practical experience) over traditional educational degree.
+
+4. Geographic Pay Disparities
+While remote work is prevalent, compensation is still heavily tied to geography. The geographical analysis revealed that North America and specific Western European countries dominate the salary landscape, with median tech salaries routinely exceeding $80,000–$100,000+, while other regions see significantly lower averages for the exact same job titles.
+
+5. Seasonal Hiring Peaks (The "Q1 & Q3 Surge")
+The monthly job posting matrix shows that hiring isn't evenly distributed across the year. There are distinct spikes in job postings during January/February (Q1) and August/September (Q3). This suggests that tech companies finalize their annual hiring budgets in Q1 and ramp up recruitment again before the end of the year.
 ------------------------------------------------------------------------------ 
 ------------------------------------------------------------------------------ 
 ## Creating Data Tables, Fetching The Data And Setting User Ownership
@@ -106,7 +127,7 @@ ALTER TABLE public.job_postings_fact OWNER to postgres;
 ------------------------------------------------------------------------------
 ## Data Quires And Insights
 
-### 1- Caculates max, min, median, quartiles, job rank by Job Title
+### 1- Calculates max, min, median, quartiles, job rank by Job Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -225,7 +246,7 @@ The below is the calculation used to create the result in EXCEL Dashboard.
 
 ![EXCEL median salary by job_type](Assets/2_EXCEL_meidan_salary_by_job_type.png)
 -----------------------------------------------------------------------------
-### 3- Calculates job postings count by MONTH for all Job Titles measured by Job TYPE
+### 3- Calculates job postings count by month for all Job Titles measured by Job TYPE
 This query calculates the monthly job posting volume (Jan–Dec) for 'Full-time' roles across all job titles. It uses CTEs and conditional aggregation (FILTER) to pivot the data into distinct month columns
 <details>
     <summary><b>Click to view the SQL Code</b></summary>

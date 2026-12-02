@@ -7,9 +7,10 @@
 ------------------------------------------------------------------------------
 ## How to use it?
 1. Clone the repo through the command terminal or download it as zip file.
+2. Download CSVs files from the link [Download Data CSVs files](https://drive.google.com/file/d/1GfJWXwdH3I9T48mmIJsOArJtPfjLqEdI/view?usp=sharing) 
 2. Use PostgreSQL client or through pg_admin 4 to import CSVs files then run SQL Quires.
 3. Open EXCEL Dashborad and click on edit content. 
-4. Close the EXCEL Dashboard and make it trusted if needed description in [click to see how to make it trusted](https://github.com/walidzakariakw/Data-Tech-jobs-salary-analysis-in-2023/tree/main/Data%20%26%20Tech%20Jobs%20Analysis%20Excel%20Dashboard/How%20to%20make%20the%20file%20trusted).
+4. Close the EXCEL Dashboard and make it trusted if needed, description in [click to see how to make it trusted](https://github.com/walidzakariakw/Data-Tech-jobs-salary-analysis-in-2023/tree/main/Data%20%26%20Tech%20Jobs%20Analysis%20Excel%20Dashboard/How%20to%20make%20the%20file%20trusted).
 5. Now you are ready to use it. 
 ------------------------------------------------------------------------------
 ## Tech Stack & Skills Demonstrated

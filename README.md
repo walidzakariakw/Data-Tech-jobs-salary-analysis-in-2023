@@ -250,7 +250,7 @@ GROUP BY job_title_short, t.job_type
 ```
 </details>
 
-![job count by month](Assets/3_job_count_by_month.png)
+![job count by month](Assets/3_job_count_by_months.png)
 
 **EXCEL formula to count job postings for job titles by total count and by month.**
 The below is the calculation used to create the result in EXCEL Dashboard.

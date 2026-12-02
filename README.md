@@ -106,7 +106,7 @@ ALTER TABLE public.job_postings_fact OWNER to postgres;
 ------------------------------------------------------------------------------
 ## Data Quires And Insights
 
-### 1- Caculates MAX, MIN, MEDIAN, QUARTILES, JOB_RANK by Job_Title
+### 1- Caculates max, min, median, quartiles, job rank by Job Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -150,16 +150,21 @@ The below is the calculation used to create the result in EXCEL Dashboard.
     <summary><b>Click to view the EXCEL Formula</b></summary>
 
 ```EXCEL   
- =IFERROR(
+=IFERROR(
   STDEV.S(
      FILTER(
-        jobs[salary_year_avg],IF(
-            country=$V$2,
-              (jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*(jobs[salary_year_avg]<>0),
-              (jobs[job_title_short]=$D2)*(jobs[job_country]=country)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*(jobs[salary_year_avg]<>0)
-                                )
-           )
-         ),0
+             jobs[salary_year_avg],IF(
+                 country=$V$2,
+                    (jobs[job_title_short]=$D2)*
+                    (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*
+                    (jobs[salary_year_avg]<>0),
+                    (jobs[job_title_short]=$D2)*
+                    (jobs[job_country]=country)*
+                    (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*
+                    (jobs[salary_year_avg]<>0)
+                    )
+            )
+        ),0
 )
 ``` 
 </details>
@@ -167,7 +172,7 @@ The below is the calculation used to create the result in EXCEL Dashboard.
 ![EXCEL job title aggergation functions](Assets/1_EXCEL_job_title_aggergation_function.jpg)
 
 -----------------------------------------------------------------------------
-### 2- Calculates MEDIAN salary by Job_Type measured by Job_Title
+### 2- Calculates median salary by Job Type measured by Job Title
 Because the job_schedule_type column often contains messy, combined strings (Full-time, Part-time), I used an array (unnest) combined with ILIKE pattern matching to accurately extract specific job types. The query also filters out any records where the salary is listed as 0 to prevent skewing the median. Finally, it uses percentile_cont(0.5) to find the true median salary for each category, ordered from highest to lowest.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -203,10 +208,16 @@ The below is the calculation used to create the result in EXCEL Dashboard.
 ```EXCEL   
 =MEDIAN(
    FILTER(
-      jobs[salary_year_avg],IF(country=$V$2,
-                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))*(jobs[job_title_short]=title)*(jobs[salary_year_avg]<>0),
-                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))*(jobs[job_title_short]=title)*(jobs[job_country]=country)*(jobs[salary_year_avg]<>0)
-                              )
+      jobs[salary_year_avg],
+                    IF(country=$V$2,
+                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))
+                                 *(jobs[job_title_short]=title)*
+                                 (jobs[salary_year_avg]<>0),
+                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))*
+                                 (jobs[job_title_short]=title)*
+                                 (jobs[job_country]=country)*
+                                 (jobs[salary_year_avg]<>0)
+                     )
          )
 )
 ```
@@ -214,7 +225,7 @@ The below is the calculation used to create the result in EXCEL Dashboard.
 
 ![EXCEL median salary by job_type](Assets/2_EXCEL_meidan_salary_by_job_type.png)
 -----------------------------------------------------------------------------
-### 3- Calculates job postings count by MONTH for all Job_Titles measured by Job_TYPE
+### 3- Calculates job postings count by MONTH for all Job Titles measured by Job TYPE
 This query calculates the monthly job posting volume (Jan–Dec) for 'Full-time' roles across all job titles. It uses CTEs and conditional aggregation (FILTER) to pivot the data into distinct month columns
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -262,19 +273,31 @@ The below is the calculation used to create the result in EXCEL Dashboard.
 ```EXCEL 
 -- Below to calculate total job positngs count for each job titles for the whole 2023 year
 =SUMPRODUCT(
-IF(country=$V$2,
-               (jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)),
-               (jobs[job_title_short]=$D2)*(jobs[job_country]=country)*ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)
-  )
+        IF(country=$V$2,
+               (jobs[job_title_short]=$D2)*
+               (ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*
+               (jobs[salary_year_avg]<>0)),
+               (jobs[job_title_short]=$D2)*
+               (jobs[job_country]=country)*
+               (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))
+               *(jobs[salary_year_avg]<>0)
+         )
 )
 
 -- Below to calculate job positngs count for each job titles for each month in the year of 2023
 =SUMPRODUCT(
-IF((TEXT($B$2#,"mmm")=I$1)*($A$2#=$D2),
-IF(country=$V$2,(jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)),
-(jobs[job_title_short]=$D2)*(jobs[job_country]=country)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0))
-   )
-  )
+    IF(
+        (TEXT($B$2#,"mmm")=I$1)*($A$2#=$D2),
+                        IF(country=$V$2,
+                            (jobs[job_title_short]=$D2)*
+                            (ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*
+                            (jobs[salary_year_avg]<>0)),
+                            (jobs[job_title_short]=$D2)*
+                            (jobs[job_country]=country)*
+                            (ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*
+                            (jobs[salary_year_avg]<>0))
+                        )
+     )
 )
 
 
@@ -283,7 +306,7 @@ IF(country=$V$2,(jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_sched
 
 ![EXCEL job count by month](Assets/3_EXCEL_job_count_by_month.png)
 -----------------------------------------------------------------------------
-### 4- Calculates MEDIAN salary for all countries measured by Job_Type and Job_Title
+### 4- Calculates median salary for all countries measured by Job Type and Job Title
 This query calculates the median salary for 'Data Analyst' roles by country. It filters exclusively for Full-time positions and returns the top 10 highest-paying countries.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -309,8 +332,30 @@ LIMIT 10
 ```
 </details>
 
+![Top 10 country by_meidan_salary](Assets/4_Top_10_country_by_meidan_salary_.png)
+
+**EXCEL formula to calculate median salary by country .**
+The below is the calculation used to create the result in EXCEL Dashboard.
+- I used here FILTER() function to filter the data by job title and job type.
+- Used MEDIAN() function to get the median salary for the filtered data bove.
+<details>
+    <summary><b>Click to view the EXCEL Formula</b></summary>
+    
+```EXCEL 
+=MEDIAN(
+FILTER(jobs[salary_year_avg],
+               (jobs[job_country]=$V3)*(jobs[job_title_short]=title)*
+               (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*
+               (jobs[salary_year_avg]<>0)
+      )
+)
+```
+</details>
+
+![EXCEL top 10 country by median salary](Assets/4_EXCEL_top_10_country_by_median_salary.png)
+
 -----------------------------------------------------------------------------
-### 5- Calculates MAX, MEDIAN, MIN salaries for all platforms job postings
+### 5- Calculates max, median, min salaries for all platforms job postings
 This query calculates the minimum, median, and maximum salary ranges for the top 10 job platforms. It focuses exclusively on Full-time roles to compare which platforms offer the best pay.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>
@@ -337,6 +382,37 @@ LIMIT 10
 ```
 </details>
 
+![top_10_platforms_by_median_salary](Assets/5_top_10_platforms_by_median_salary.png)
+
+**EXCEL formula to calculate median salary by platfom for job title.**
+The below is the calculation used to create the result in EXCEL Dashboard.
+- I used here FILTER() function to filter the data by platform, job title and job type.
+- Used MEDIAN() function to get the median salary for the filtered data bove.
+- The ($V$2) cell contains value (All countries) to exclude country selection when we do not need the calculartion for specific country.
+<details>
+    <summary><b>Click to view the EXCEL Formula</b></summary>
+    
+```EXCEL 
+=MEDIAN(
+    IF(country=$V$2,
+        IF(
+            (jobs[job_via]=AF2)*
+            (jobs[job_title_short]=title)*
+            (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*
+            (jobs[salary_year_avg]<>0),jobs[salary_year_avg]),
+        IF(
+            (jobs[job_via]=AF2)*
+            (jobs[job_title_short]=title)*
+            (ISNUMBER(SEARCH(type,jobs[job_schedule_type])))*
+            (jobs[job_country]=country)*
+            (jobs[salary_year_avg]<>0),jobs[salary_year_avg])
+    )
+)
+```
+</details>
+
+![Assets/5 EXCEL platform search](Assets/5_EXCEL_platform_search.png)
+
 -----------------------------------------------------------------------------
 ### 6- Calculates the difference between job postings count with and without degree requirement
 Using conditional aggregation (FILTER), this query calculates the split between degree-required and no-degree-required job postings then order them by highest job count.
@@ -356,5 +432,5 @@ ORDER BY no_degree_required DESC
 ```
 </details>
 
-
+![degree vs no degree by job title](Assets/6_degree_vs_no_degree_by_job_title.png)
 -----------------------------------------------------------------------------

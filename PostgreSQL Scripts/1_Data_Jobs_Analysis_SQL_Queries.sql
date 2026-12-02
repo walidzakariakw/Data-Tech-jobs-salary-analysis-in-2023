@@ -1,6 +1,6 @@
 
 -- caculates max, min, median, quartile, job rank by job title
-WITH job_aggergation AS(
+WITH job_aggregation AS(
 SELECT DISTINCT
     job_title_short,
     MAX(yearly_avg_salary) AS max_salary,
@@ -22,7 +22,7 @@ SELECT
     min_salary,
     Standard_deviation,
     RANK() OVER (ORDER BY median_salary) AS job_ranK
-FROM job_aggergation 
+FROM job_aggregation 
 ORDER BY job_ranK DESC
 ;
 ----------------------------------------------------------------------------------------------------------------
@@ -91,6 +91,7 @@ WHERE t.job_type = 'Full-time'
     AND job_title_short = 'Data Analyst'
 GROUP BY job_country
 ORDER BY median_salary DESC
+LIMIT 10
 ;
 ----------------------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------------------
@@ -116,3 +117,14 @@ LIMIT 10
 ----------------------------------------------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------------------
 
+-- calculates difference between job postings with and without degree requirement
+SELECT
+    job_title_short,
+    count(*) FILTER (WHERE job_no_degree_mention = 'false') As degree_required,
+    count(*) FILTER (WHERE job_no_degree_mention = 'true') As no_degree_required
+FROM job_postings_fact 
+GROUP BY job_title_short
+ORDER BY no_degree_required DESC
+;
+----------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------

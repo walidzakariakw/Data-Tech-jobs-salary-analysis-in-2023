@@ -140,11 +140,12 @@ ORDER BY job_ranK DESC
 ```
 </details>
 
-![job title aggergation functions](Assets/Job_salary_aggergate_functions_by_job_title.png)
+![job title aggergation functions](Assets/1_Job_salary_aggergate_functions_by_job_title.png)
 
 **EXCEL formula, could be used with MIN, MAX, MEDIAN etc as well.**
-The below is the similar calculation used to create the same result in EXCEL Dashboard,
-i used here FILTER() function along with SEARCH() function to look for the selected job title, country, job type.
+The below is the calculation used to create the result in EXCEL Dashboard.
+- I used FILTER() function along with SEARCH() function to look for the selected job title, country, job type.
+- The ($V$2) cell contains value (All countries) to exclude country selection when we do not need the calculartion for specific country.
 <details>
     <summary><b>Click to view the EXCEL Formula</b></summary>
 
@@ -163,7 +164,7 @@ i used here FILTER() function along with SEARCH() function to look for the selec
 ``` 
 </details>
 
-![EXCEL job title aggergation functions](Assets/EXCEL_job_title_aggergation_function.jpg)
+![EXCEL job title aggergation functions](Assets/1_EXCEL_job_title_aggergation_function.jpg)
 
 -----------------------------------------------------------------------------
 ### 2- Calculates MEDIAN salary by Job_Type measured by Job_Title
@@ -190,6 +191,28 @@ ORDER BY median_salary DESC
 ```
 </details>
 
+![median salary by job_type](Assets/2_median_salary_by_job_type.png)
+
+**EXCEL formula to calculate median salary by job type measured by country and job title.**
+The below is the calculation used to create the result in EXCEL Dashboard.
+- I used here FILTER() function along with IF() function to look for the selected job type, country, job title.
+- The ($V$2) cell contains value (All countries) to exclude country selection when we do not need the calculartion for specific country.
+<details>
+    <summary><b>Click to view the EXCEL Formula</b></summary>
+
+```EXCEL   
+=MEDIAN(
+   FILTER(
+      jobs[salary_year_avg],IF(country=$V$2,
+                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))*(jobs[job_title_short]=title)*(jobs[salary_year_avg]<>0),
+                                 (ISNUMBER(SEARCH(AA2,jobs[job_schedule_type])))*(jobs[job_title_short]=title)*(jobs[job_country]=country)*(jobs[salary_year_avg]<>0)
+                              )
+         )
+)
+```
+</details>
+
+![EXCEL median salary by job_type](Assets/2_EXCEL_meidan_salary_by_job_type.png)
 -----------------------------------------------------------------------------
 ### 3- Calculates job postings count by MONTH for all Job_Titles measured by Job_TYPE
 This query calculates the monthly job posting volume (Jan–Dec) for 'Full-time' roles across all job titles. It uses CTEs and conditional aggregation (FILTER) to pivot the data into distinct month columns
@@ -227,6 +250,38 @@ GROUP BY job_title_short, t.job_type
 ```
 </details>
 
+![job count by month](Assets/3_job_count_by_month.png)
+
+**EXCEL formula to count job postings for job titles by total count and by month.**
+The below is the calculation used to create the result in EXCEL Dashboard.
+- I used here SUMPROCUCT() function to sum all true and false value when IF() funcution caculates them in the array, then you get the total count from SUMPRODUCT() function.
+- For the month version i extracted the month from the Date.timestamp first by using TEXT(date, "mmm") then used the same SUMPRODUCT() function to sum all true values when i meets the condition for the specific month.
+<details>
+    <summary><b>Click to view the EXCEL Formula</b></summary>
+    
+```EXCEL 
+-- Below to calculate total job positngs count for each job titles for the whole 2023 year
+=SUMPRODUCT(
+IF(country=$V$2,
+               (jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)),
+               (jobs[job_title_short]=$D2)*(jobs[job_country]=country)*ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)
+  )
+)
+
+-- Below to calculate job positngs count for each job titles for each month in the year of 2023
+=SUMPRODUCT(
+IF((TEXT($B$2#,"mmm")=I$1)*($A$2#=$D2),
+IF(country=$V$2,(jobs[job_title_short]=$D2)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0)),
+(jobs[job_title_short]=$D2)*(jobs[job_country]=country)*(ISNUMBER(SEARCH(type,jobs[job_schedule_type]))*(jobs[salary_year_avg]<>0))
+   )
+  )
+)
+
+
+```
+</details>
+
+![EXCEL job count by month](Assets/3_EXCEL_job_count_by_month.png)
 -----------------------------------------------------------------------------
 ### 4- Calculates MEDIAN salary for all countries measured by Job_Type and Job_Title
 This query calculates the median salary for 'Data Analyst' roles by country. It filters exclusively for Full-time positions and returns the top 10 highest-paying countries.

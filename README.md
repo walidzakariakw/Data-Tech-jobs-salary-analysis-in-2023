@@ -106,7 +106,7 @@ ALTER TABLE public.job_postings_fact OWNER to postgres;
 ------------------------------------------------------------------------------
 ## Data Quires And Insights
 
-### 1- Caculates max, min, median, quartiles, job rank by Job Title
+### 1- Calculates max, min, median, quartiles, job rank by Job Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
 <details>
     <summary><b>Click to view the SQL Code</b></summary>

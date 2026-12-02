@@ -1,7 +1,7 @@
 # Data & Tech Jobs Salary Analysis In 2023
 ## SUMMARY
 
-**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salary distirbution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
+**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salary distribution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
 
 ![EXCEL Dashboard Demo](Assets/Excel_Dashboard_Demo.gif)
 ------------------------------------------------------------------------------
@@ -43,7 +43,7 @@ The monthly job posting matrix shows that hiring isn't evenly distributed across
 ------------------------------------------------------------------------------ 
 ## Creating Data Tables, Fetching The Data And Setting User Ownership
 
-The code below creates tables with appropriate data types for each column as well as modeling the data by assigning a unique primary key (INT) type to avoid IDs duplicates and appropriate referenceing by linking the foreign key in the [skills_dim.job_id] to the primary key of [job_postings_fact.job_id], This structure ensures data consistency and optimizes query performance.
+The code below creates tables with appropriate data types for each column as well as modeling the data by assigning a unique primary key (INT) type to avoid IDs duplicates and appropriate referencing by linking the foreign key in the [skills_dim.job_id] to the primary key of [job_postings_fact.job_id], This structure ensures data consistency and optimizes query performance.
 <details>
     <summary><b>Click to view the SQL Code For Creating Data Tables</b></summary>
 
@@ -126,7 +126,7 @@ ALTER TABLE public.job_postings_fact OWNER to postgres;
 
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
-## Data Quires And Insights
+## Data Queries And Insights
 
 ### 1- Calculates max, min, median, quartiles, job rank by Job Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
@@ -287,13 +287,13 @@ GROUP BY job_title_short, t.job_type
 
 **EXCEL formula to count job postings for job titles by total count and by month.**
 The below is the calculation used to create the result in EXCEL Dashboard.
-- I used here SUMPROCUCT() function to sum all true and false value when IF() funcution caculates them in the array, then you get the total count from SUMPRODUCT() function.
+- I used here SUMPROCUCT() function to sum all true and false value when IF() function calculates them in the array, then you get the total count from SUMPRODUCT() function.
 - For the month version i extracted the month from the Date.timestamp first by using TEXT(date, "mmm") then used the same SUMPRODUCT() function to sum all true values when i meets the condition for the specific month.
 <details>
     <summary><b>Click to view the EXCEL Formula</b></summary>
     
 ```EXCEL 
--- Below to calculate total job positngs count for each job titles for the whole 2023 year
+-- Below to calculate total job postings count for each job titles for the whole 2023 year
 =SUMPRODUCT(
         IF(country=$V$2,
                (jobs[job_title_short]=$D2)*

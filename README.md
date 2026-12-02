@@ -1,7 +1,7 @@
 # Data & Tech Jobs Salary Analysis In 2023
 ## SUMMARY
 
-**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salaries distirbution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically—moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
+**This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salary distribution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically—moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
 
 ![EXCEL Dashboard Demo](Assets/Excel_Dashboard_Demo.gif)
 ------------------------------------------------------------------------------
@@ -21,7 +21,7 @@
 ------------------------------------------------------------------------------ 
 ## Creating Data Tables, Fetching The Data And Setting User Ownership
 
-The code below creates tables with appropriate data types for each column as well as modeling the data by assigning a unique primary key (INT) type to avoid IDs duplicates and appropriate referenceing by linking the foreign key in the [skills_dim.job_id] to the primary key of [job_postings_fact.job_id], This structure ensures data consistency and optimizes query performance.
+The code below creates tables with appropriate data types for each column as well as modeling the data by assigning a unique primary key (INT) type to avoid IDs duplicates and appropriate referencing by linking the foreign key in the [skills_dim.job_id] to the primary key of [job_postings_fact.job_id], This structure ensures data consistency and optimizes query performance.
 <details>
     <summary><b>Click to view the SQL Code For Creating Data Tables</b></summary>
 

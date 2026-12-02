@@ -3,7 +3,7 @@
 
 **This project analyzes a comprehensive dataset of 2023 global Data & Tech job postings to uncover salary trends, in-demand roles, and geographic salaries distirbution. The goal was to build an interactive Excel, enterprise-grade analytical tool that allows users to explore the job market dynamically—moving beyond static charts to a custom-built application experience with dynamic search engine and interactive VBA dropdown lists.**
 
-image or video
+![EXCEL Dashboard Demo](Assets/Excel_Dashboard_Demo.gif)
 ------------------------------------------------------------------------------
 
 ## Tech Stack & Skills Demonstrated
@@ -87,6 +87,9 @@ ALTER TABLE public.job_postings_fact OWNER to postgres;
 
 ### Caculates MAX, MIN, MEDIAN, QUARTILES, JOB_RANK by Job_Title
 Using a CTE and percentile_cont functions, this script aggregates salary distributions (25th, 50th, and 75th percentiles) for each job title. The final output utilizes the RANK() window function to order job titles by their median salary.
+<details>
+    <summary><b>Click to view the EXCEL Formula For The Same Query</b></summary>
+
 ```SQL
 WITH job_aggregation AS(
 SELECT DISTINCT
@@ -114,10 +117,18 @@ FROM job_aggregation
 ORDER BY job_ranK DESC
 ;
 ```
+</details>
+
+![job title aggergation functions](Assets/Job_salary_aggergate_functions_by_job_title.png)
+
 **EXCEL formula, could be used with MIN, MAX, MEDIAN etc as well.**
-The below is the similar calculation used to create the same result in EXCEL Dashboard.
-```excel
-=IFERROR(
+The below is the similar calculation used to create the same result in EXCEL Dashboard,
+i used here FILTER() function along with SEARCH() function to look for the selected job title, country, job type.
+<details>
+    <summary><b>Click to view the EXCEL Formula For The Same Query</b></summary>
+
+```EX    
+ =IFERROR(
   STDEV.S(
      FILTER(
         jobs[salary_year_avg],IF(
@@ -128,7 +139,11 @@ The below is the similar calculation used to create the same result in EXCEL Das
            )
          ),0
 )
-```
+``` 
+</details>
+
+![EXCEL job title aggergation functions](Assets/EXCEL_job_title_aggergation_function.jpg)
+
 -----------------------------------------------------------------------------
 ### Calculates MEDIAN salary by Job_Type measured by Job_Title
 Because the job_schedule_type column often contains messy, combined strings (Full-time, Part-time), I used an array (unnest) combined with ILIKE pattern matching to accurately extract specific job types. The query also filters out any records where the salary is listed as 0 to prevent skewing the median. Finally, it uses percentile_cont(0.5) to find the true median salary for each category, ordered from highest to lowest.

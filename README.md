@@ -25,20 +25,21 @@
 - **Data Visualization:** Custom Excel Dashboard And Dynamic Charts 
 ------------------------------------------------------------------------------
 ## Key Business Insights
-1. The "Contractor Premium" in Tech
+### 1. The "Contractor Premium" in Tech
 Contrary to the traditional belief that full-time roles are the most lucrative, the data reveals that **Contractors command the highest median salary ($96,720)**, significantly outpacing Full-time employees ($79,200). This suggests that specialized tech talent can earn a premium by taking on short-term, high-impact contract roles rather than traditional employment.
 
-2. The High Cost of Seniority
+### 2. The High Cost of Seniority
 The salary gap between entry/mid-level roles and senior roles is massive. While Data Analysts average around $80,850, **Senior Data Scientists see a median salary jump to $152,000**. This steep ceiling (nearly double) highlights the high market demand for advanced machine learning and data engineering skills.
 
-3. The "Degree Not Required" Trend
+### 3. The "Degree Not Required" Trend
 Using conditional aggregation to analyze the job_no_degree_mention field, the data shows a surprising volume of high-paying tech roles that do not explicitly require a formal degree. This indicates that the tech industry continues to shift toward skills-based hiring (portfolios, certifications, and practical experience) over traditional educational degree.
 
-4. Geographic Pay Disparities
+### 4. Geographic Pay Disparities
 While remote work is prevalent, compensation is still heavily tied to geography. The geographical analysis revealed that North America and specific Western European countries dominate the salary landscape, with median tech salaries routinely exceeding $80,000–$100,000+, while other regions see significantly lower averages for the exact same job titles.
 
-5. Seasonal Hiring Peaks (The "Q1 & Q3 Surge")
+### 5. Seasonal Hiring Peaks (The "Q1 & Q3 Surge")
 The monthly job posting matrix shows that hiring isn't evenly distributed across the year. There are distinct spikes in job postings during January/February (Q1) and August/September (Q3). This suggests that tech companies finalize their annual hiring budgets in Q1 and ramp up recruitment again before the end of the year.
+
 ------------------------------------------------------------------------------ 
 ------------------------------------------------------------------------------ 
 ## Creating Data Tables, Fetching The Data And Setting User Ownership
